@@ -1,0 +1,22 @@
+order	family	pattern	in_family_recurrence_analysis
+1	GAPDH	glyceraldehyde	True
+2	RuBisCO	rubisco|ribulose bisphosphate carbox	True
+3	carbonic anhydrase	carbonic anhydrase	True
+4	bicarbonate/anion transport	bicarbonate|bestrophin|chloride channel|nhx|na\(\+\)/h	True
+5	PEPCK/PPDK/ME	phosphoenolpyruvate carboxykinase|phosphate dikinase|malic enzyme	True
+6	malate dehydrogenase	malate dehydrogenase	True
+7	PGK/PGM/enolase/TPI/FBA/PK	phosphoglycerate kinase|phosphoglycerate mutase|enolase|triosephosphate|bisphosphate aldolase|pyruvate kinase	True
+8	phosphoribulokinase	phosphoribulokinase	True
+9	SHMT	hydroxymethyltransferase	True
+10	LHC/FCP antennae	chlorophyll a-b|chlorophyll a/c|light-harvesting|light-induced|chlorophyll a-b binding	True
+11	carotenoids / xanthophylls	carotene|zeaxanthin	True
+12	thioredoxin / glutaredoxin / peroxiredoxin	thioredoxin|glutaredoxin|peroxiredoxin	False
+13	catalase / peroxidase / SOD	catalase|peroxidase|superoxide dismutase	False
+14	glutathione S-transferase	glutathione s-transferase	False
+15	ferredoxin / FNR / cytochrome	ferredoxin|cytochrome	True
+16	starch / glucans	glucan|amylase|adp-glucose|isoamylase	True
+17	lipid / acyl-CoA	acyltransferase|acyl-coa|lipase|phospholipase|carboxylase|reductase let|transacylase	True
+18	N assimilation	glutamine synthetase|glutamate synthase|nitrite reductase|nitrilase|nitrate transporter|ammonium|urea|sulfite	True
+19	phosphate transport	phosphate transporter	True
+20	TCA / respiration	citrate synthase|succinate dehydrogenase|isocitrate lyase|pyruvate dehydrogenase|methylmalonyl	True
+21	K+ channels / ATPases	potassium channel|atp synthase	False

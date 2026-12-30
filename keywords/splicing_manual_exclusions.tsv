@@ -1,0 +1,5 @@
+gene	matched_keyword	description_context	reason
+OEZ86_001080	fnr	CAP/FNR family transcription factor	bacterial-type transcriptional regulator, not ferredoxin-NADP+ reductase
+QTG54_013444	citrate lyase	2-methylisocitrate lyase	2-methylcitrate cycle (propionate catabolism), not ATP-citrate lyase
+QTG54_003727	lipase	generic protease/lipase/alpha-beta hydrolase superfamily description	no enzyme-level assignment
+COHA_008611	malonyl-coa	methylmalonyl-CoA mutase	propionyl-CoA pathway, not fatty-acid synthesis
