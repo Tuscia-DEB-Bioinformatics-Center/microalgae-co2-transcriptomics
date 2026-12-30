@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # Filter the VOILA deltapsi tables (|dPSI| >= 0.25, P(changing) >= 0.90), assign T1-T3 tiers by keyword
-# matching and intersect the spliced genes with the DEG lists of the same comparison.
+# matching, classify the event type from the MAJIQ LSV type and intersect the spliced genes with the DEG
+# lists of the same comparison.
 # usage: python 07_splicing_filter_annotate.py <dir with VOILA .tsv and _annotated.csv> <DEG dir> <output.tsv>
 import os, re, sys
 from urllib.parse import unquote
@@ -33,6 +34,20 @@ def classify(desc):
     return tier, "; ".join(c for t, c in hits if t == tier)
 
 
+def event_type(lsv_type):
+    # LSV type: s|1e1.1o1|1e2.1o1|i = side of the reference exon | one field per junction
+    # (<splice site in the reference exon>e<connected exon>.<splice site>o<sites in that exon>) | i = intron retention
+    fields = lsv_type.split("|")[1:]
+    retained_intron = "i" in fields
+    junctions = [re.match(r"(\d+)e(\d+)\.(\d+)o\d+", f).groups() for f in fields if f not in ("i", "na")]
+    exons = {j[1] for j in junctions}
+    alt_site = len({j[0] for j in junctions}) > 1 or any(len({j[2] for j in junctions if j[1] == e}) > 1 for e in exons)
+    found = [name for name, present in (("Exon skipping", len(exons) > 1),
+                                        ("Alternative 5'/3' splice site", alt_site),
+                                        ("Intron retention", retained_intron)) if present]
+    return found[0] if len(found) == 1 else "Complex"
+
+
 tables = []
 for key, (sp_lab, con_lab, deg_con) in CONTRASTS.items():
     sp_key, voila_contrast = key.split("|")
@@ -45,6 +60,7 @@ for key, (sp_lab, con_lab, deg_con) in CONTRASTS.items():
     m["P_changing_max"] = m.probability_changing.astype(str).map(lambda s: max(float(x) for x in s.split(";")))
     m = m[(m.dPSI_max_abs >= 0.25) & (m.P_changing_max >= 0.90)].copy()
     m[["tier", "category"]] = [classify(x) for x in m.Description]
+    m["splicing_event_type"] = m.lsv_type.map(event_type)
     deg = {}
     for direction in ("UP", "DOWN"):
         d = pd.read_csv(os.path.join(deg_dir, f"{direction}_{sp_key}_{deg_con}_significant_degs.tsv"), sep="\t")
@@ -59,7 +75,7 @@ for key, (sp_lab, con_lab, deg_con) in CONTRASTS.items():
     tables.append(m)
 
 res = pd.concat(tables, ignore_index=True).rename(columns={
-    "Gene": "gene", "Description": "annotation", "Splicing_type": "splicing_event_type", "DEGs": "DEG_column_input"})
+    "Gene": "gene", "Description": "annotation", "DEGs": "DEG_column_input"})
 res = res[["species", "contrast", "gene", "gene_id", "lsv_id", "annotation", "splicing_event_type", "lsv_type",
            "dPSI_max_abs", "P_changing_max", "num_junctions", "num_exons", "seqid", "strand", "tier", "category",
            "is_DEG", "DEG_direction", "log2FC", "padj_deg", "DEG_column_input", "manual_exclusion"]]
