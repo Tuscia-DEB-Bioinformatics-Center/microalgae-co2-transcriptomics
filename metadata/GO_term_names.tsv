@@ -1,0 +1,58 @@
+ID	Description
+GO:0016168	chlorophyll binding
+GO:0009416	response to light stimulus
+GO:0030076	light-harvesting complex
+GO:0009768	photosynthesis, light harvesting in photosystem I
+GO:0009536	plastid
+GO:0009055	electron transfer activity
+GO:0006096	glycolytic process
+GO:0050661	NADP binding
+GO:0003735	structural constituent of ribosome
+GO:0022625	cytosolic large ribosomal subunit
+GO:0005730	nucleolus
+GO:0006412	translation
+GO:0003723	RNA binding
+GO:0032040	small-subunit processome
+GO:0006364	rRNA processing
+GO:0022627	cytosolic small ribosomal subunit
+GO:0019843	rRNA binding
+GO:0000462	maturation of SSU-rRNA from tricistronic rRNA transcript (SSU-rRNA, 5.8S rRNA, LSU-rRNA)
+GO:0009982	pseudouridine synthase activity
+GO:0005840	ribosome
+GO:0002181	cytoplasmic translation
+GO:0030488	tRNA methylation
+GO:0042273	ribosomal large subunit biogenesis
+GO:0009507	chloroplast
+GO:0030687	preribosome, large subunit precursor
+GO:1990904	ribonucleoprotein complex
+GO:0008173	RNA methyltransferase activity
+GO:0000455	enzyme-directed rRNA pseudouridine synthesis
+GO:0000027	ribosomal large subunit assembly
+GO:0000028	ribosomal small subunit assembly
+GO:0000463	maturation of LSU-rRNA from tricistronic rRNA transcript (SSU-rRNA, 5.8S rRNA, LSU-rRNA)
+GO:0042254	ribosome biogenesis
+GO:0000049	tRNA binding
+GO:0003724	RNA helicase activity
+GO:0008168	methyltransferase activity
+GO:0070475	rRNA base methylation
+GO:0043022	ribosome binding
+GO:0006633	fatty acid biosynthetic process
+GO:0002161	aminoacyl-tRNA editing activity
+GO:0005525	GTP binding
+GO:0016717	oxidoreductase activity, acting on paired donors, with oxidation of a pair of donors resulting in the reduction of molecular oxygen to two molecules of water
+GO:0032259	methylation
+GO:0006782	obsolete protoporphyrinogen IX biosynthetic process
+GO:0006396	RNA processing
+GO:0000287	magnesium ion binding
+GO:0003729	mRNA binding
+GO:0015979	photosynthesis
+GO:0006541	glutamine metabolic process
+GO:0003746	translation elongation factor activity
+GO:0030490	maturation of SSU-rRNA
+GO:0051287	NAD binding
+GO:0042026	protein refolding
+GO:0016874	ligase activity
+GO:0097543	ciliary inversin compartment
+GO:0097546	ciliary base
+GO:0051017	actin filament bundle assembly
+GO:0060271	cilium assembly
